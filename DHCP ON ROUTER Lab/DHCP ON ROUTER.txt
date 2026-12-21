@@ -1,0 +1,73 @@
+DHCP ON ROUTER
+
+>>> DHCP <<<
+
+en
+conf t
+host DHCP-R
+!
+interface GigabitEthernet0/0
+ ip address 11.0.0.2 255.0.0.0
+ no sh
+!
+ip route 10.0.0.0 255.0.0.0 11.0.0.1 
+ip route 20.0.0.0 255.0.0.0 11.0.0.1 
+ip route 30.0.0.0 255.0.0.0 11.0.0.1 
+!
+
+
+
+>>> R1 <<<
+
+en
+conf t
+host R1
+!
+interface GigabitEthernet0/0.10
+ encapsulation dot1Q 10
+ ip address 10.0.0.1 255.0.0.0
+ no sh
+!
+interface GigabitEthernet0/0.20
+ encapsulation dot1Q 20
+ ip address 20.0.0.1 255.0.0.0
+ no sh
+!
+interface GigabitEthernet0/0.30
+ encapsulation dot1Q 30
+ ip address 30.0.0.1 255.0.0.0
+ no sh
+!
+interface GigabitEthernet0/1
+ ip address 11.0.0.1 255.0.0.0
+ no sh
+!
+ip dhcp excluded-address 10.0.0.1
+ip dhcp excluded-address 20.0.0.1
+ip dhcp excluded-address 30.0.0.1
+!
+ip dhcp pool vlan10
+ network 10.0.0.0 255.0.0.0
+ default-router 10.0.0.1
+ dns-server 8.8.8.8
+!
+ip dhcp pool vlan20
+ network 20.0.0.0 255.0.0.0
+ default-router 20.0.0.1
+ dns-server 8.8.8.8
+!
+ip dhcp pool vlan30
+ network 30.0.0.0 255.0.0.0
+ default-router 30.0.0.1
+ dns-server 8.8.8.8
+!
+ip route 0.0.0.0 0.0.0.0 11.0.0.2 
+!
+
+
+
+
+
+
+
+

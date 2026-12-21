@@ -1,0 +1,44 @@
+>>> DHCP ON ROUTER <<<
+
+>>> SWITCH <<<
+
+en
+conf t
+!
+host S1
+!
+ip dhcp snooping
+ip dhcp snooping vlan 1
+interface g0/0
+ip dhcp snooping trust
+!
+interface g0/1
+ switchport mode access
+!
+interface g0/2
+ switchport mode access
+!
+interface g0/3
+ switchport mode access
+!
+
+
+>>> ROUTER <<<
+
+en
+conf t
+!
+host R1
+!
+interface GigabitEthernet0/0
+ip address 192.168.1.1 255.255.255.0
+no sh
+!
+ip dhcp excluded-address 192.168.1.15
+!
+ip dhcp pool LAN
+network 192.168.1.0 255.255.255.0
+default-router 192.168.1.1
+dns-server 8.8.8.8
+!
+

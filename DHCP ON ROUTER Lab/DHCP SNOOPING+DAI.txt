@@ -1,0 +1,21 @@
+>>> DHCP SNOOPING <<<
+
+IT IS USED TO AVOID ROUGE DHCP SERVER ATTACK IN THE NETWORK.
+
+>>> SWITCH <<<
+
+#ip dhcp snooping
+#ip dhcp snooping vlan <vlan id>
+#interface <trusted interface name>
+#ip dhcp snooping trust
+
+>>> DYNAMIC ARP INSPECTION <<<
+
+IT IS USED TO AVOID MAN IN THE MIDDLE ATTACK OR ARP CACHE POISIONING ATTACK.
+
+>>> SWITCH <<<
+
+#ip arp inspection vlan <vlan id>
+#interface <trusted interface name>
+#ip arp inspection trust
+

@@ -1,0 +1,70 @@
+>>> DHCP RELAY AGENT <<<
+
+>>> DHCP SERVER <<<
+en
+conf t
+!
+host DHCP SERVER
+!
+interface GigabitEthernet0/0
+ip address 192.168.1.2 255.255.255.0
+no sh
+!
+ip dhcp excluded-address 10.1.1.13
+!
+ip dhcp pool CCNA
+network 10.1.1.0 255.255.255.0
+default-router 10.1.1.1
+dns-server 8.8.8.8
+!
+ip route 10.1.1.0 255.255.255.0 192.168.1.1
+!
+
+
+>>> Router <<<
+
+en
+conf t
+!
+host R1
+!
+interface GigabitEthernet0/1INT
+ip address 10.1.1.1 255.255.255.0
+ip helper-address 192.168.1.2
+no sh
+!
+interface GigabitEthernet0/0
+ip address 192.168.1.1 255.255.255.0
+no sh
+!
+
+
+>>> Switch <<<
+
+en
+conf t
+!
+host S1
+!
+interface g0/0
+switchport trunk encapsulation dot1q
+switchport mode Trunk
+!
+interface g0/1
+switchport mode access
+switchport port-security
+switchport port-security mac-address sticky
+switchport port-security violation protect
+!
+interface g0/2
+switchport mode access
+switchport port-security
+switchport port-security mac-address sticky
+switchport port-security violation protect
+!
+interface g0/3
+switchport mode access
+switchport port-security
+switchport port-security mac-address sticky
+switchport port-security violation protect
+!
