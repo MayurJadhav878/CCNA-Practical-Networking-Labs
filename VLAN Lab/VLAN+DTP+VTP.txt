@@ -1,0 +1,95 @@
+>>> VLAN+DTP+VTP <<<
+
+Switch1
+
+en
+conf t
+!
+host S1
+!
+Vtp version 2
+vtp domain Cisco
+Vtp password 123
+vtp mode server
+vtp pruning
+!
+vlan 10
+name HR
+vlan 20
+name IT
+!
+int g0/0
+switchport trunk encapsulation dot1q
+switchport mode dynamic desirable
+ex
+!
+int g0/1
+switchport access vlan 10
+switchport mode access
+ex
+!
+int g0/2
+switchport access vlan 20
+switchport mode access
+ex
+!
+
+
+Switch 2
+
+en
+conf t
+!
+host S2
+!
+Vtp version 2
+vtp domain Cisco
+Vtp password 123
+vtp mode Transparent
+!
+vlan 40
+name Sales
+!
+!
+int g0/0
+switchport trunk encapsulation dot1q
+switchport mode dynamic Auto
+ex
+!
+int g0/1
+switchport trunk encapsulation dot1q
+switchport mode dynamic desirable
+ex
+!
+
+
+Switch 3
+
+en
+conf t
+!
+host S3
+!
+Vtp version 2
+vtp domain Cisco
+Vtp password 123
+vtp mode client
+!
+int g0/0
+switchport trunk encapsulation dot1q
+switchport mode dynamic desirable
+ex
+!
+int g0/1
+switchport access vlan 20
+switchport mode access
+ex
+!
+int g0/2
+switchport access vlan 10
+switchport mode access
+ex
+!
+
+
+{give single network IP on pc.}
