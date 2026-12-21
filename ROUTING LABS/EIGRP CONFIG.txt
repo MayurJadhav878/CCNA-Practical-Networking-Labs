@@ -1,0 +1,71 @@
+EIGRP CONFIG :-
+
+
+
+>>> Router1 <<<
+
+en
+conf t
+host R1
+!
+interface GigabitEthernet0/0
+ ip address 10.0.0.1 255.0.0.0
+ no sh
+!
+interface GigabitEthernet0/1
+ ip address 40.0.0.1 255.0.0.0
+ no sh
+!
+router eigrp 1
+ network 10.0.0.0
+ network 40.0.0.0
+!
+
+
+>>> Router2 <<<
+
+en
+conf t
+host R2
+!
+interface GigabitEthernet0/0
+ ip address 20.0.0.1 255.0.0.0
+ no sh
+!
+interface GigabitEthernet0/1
+ ip address 40.0.0.2 255.0.0.0
+ no sh
+!
+interface GigabitEthernet0/2
+ ip address 50.0.0.1 255.0.0.0
+ no sh
+!
+router eigrp 1
+ network 20.0.0.0
+ network 40.0.0.0
+ network 50.0.0.0
+!
+
+
+>>> Router3 <<<
+
+en
+conf t
+host R3
+!
+interface GigabitEthernet0/0
+ ip address 30.0.0.1 255.0.0.0
+ no sh
+!
+interface GigabitEthernet0/1
+ ip address 50.0.0.2 255.0.0.0
+ no sh
+!
+router eigrp 1
+ network 30.0.0.0
+ network 50.0.0.0
+!
+
+
+
+
