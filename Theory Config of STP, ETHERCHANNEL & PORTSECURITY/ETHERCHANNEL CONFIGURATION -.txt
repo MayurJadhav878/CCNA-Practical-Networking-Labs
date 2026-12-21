@@ -1,0 +1,31 @@
+ETHERCHANNEL CONFIGURATION :-
+
+
+EtherChannel of PAgp.
+
+interface range < range of int >
+channel-group < group no > mode < auto/desirable >
+
+
+
+EtherChannel of LACP.
+
+interface range < range of int >
+channel-group < group no > mode < active/passive >
+
+
+EtherChannel of STATIC.
+
+interface range < range of int >
+channel-group < group no > mode < on >
+
+
+channel-group 1 mode desirable
+
+channel-group 1 mode auto
+
+channel-group 1 mode active
+
+channel-group 1 mode passive
+
+channel-group 1 mode on

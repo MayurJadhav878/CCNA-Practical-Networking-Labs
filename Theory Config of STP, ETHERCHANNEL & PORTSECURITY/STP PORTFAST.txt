@@ -1,0 +1,51 @@
+>>> STP PORTFAST <<<
+
+If Portfast is configured on an interface, it will directly move to the forwarding state.
+
+#interface <interface name>
+#spanning-tree portfast
+
+
+>>> BPDU GUARD <<<
+
+If a Portfast interface is configure with BPDU guard, the BPDU guard will monitor incoming BPDU messages. 
+
+If a BPDU is Received on interface, it will shutdown the port and move it to error-disable state.
+
+if the port is in err-disable state, you have to manually shutdown the port and Bring it up with no shutdown command.
+
+#int <int name>
+#spanning-tree bpdugaurd enable
+
+>>> BPDU filter <<<
+
+if a port interface is configured with BPDU filter, it will block incoming as well as outgoing BPDU.
+
+if a BPDU is received on the interface , the port will not go to down state, but it will remove the portfast feature on the interface.
+
+#int <int name>
+#spanning-tree bpdufilter enable
+
+
+>>> ROOT GUARD <<<
+
+it is used to prevent accidental changes of root guard.
+
+#int <int name>
+#spanning-tree guard root
+
+
+>>> Open Standard <<<
+
+1. Spanning Tree Protocol (STP) = IEEE 802.1d = 50sec, only one STP for all vlans.
+
+2. Rapid Spanning tree Protocol  (RSTP) = IEEE 802.1w = few sec, only one STP for all Vlans.
+
+3. Multiple Spanning Tree Protocol (MSTP)= Few sec, only STP for a group of Vlans.
+
+
+>>> CISCO Proprietary <<<
+
+1. Per VlAN Spanning Tree Plus (PVST+)= 50sec, one STP per VLAN.
+2. Rapid Per Vlan Spanning Tree Protocol (RPVST)= Few sec, one STP per VLAN.
+

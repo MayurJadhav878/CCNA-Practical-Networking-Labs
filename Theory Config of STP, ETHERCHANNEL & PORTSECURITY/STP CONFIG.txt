@@ -1,0 +1,100 @@
+STP PORT STATES & TIME TAKEN FOR RUN EACH STATES
+
+1. DISABLED = NO BPDU,NO MAC, NO DATA         str
+2. BLOCKING = BPDU, NO MAC, NO DATA           20sec
+3. LISTEN   = BPDU, NO MAC, NO DATA           15sec
+4. LEARNING = BPDU, MAC, NO DATA              15sec
+5, FORWARD  = BPDU, MAC, DATA                 fin
+
+STP Timers
+
+1. Hello Timer = How frequently the BPDU messages will be sent. Default = 2 Seconds
+2. Forward Delay Timer = How long a switchport will spend in listening and learning state. Default = 15 seconds 
+3. Max Age = How long a switchport will wait if a BPDU is not received from the neighbor. Default = 20 Seconds
+
+Open Standard
+
+1. Spanning Tree Protocol (STP) = IEEE 802.1d = 50 Seconds, Only one STP for all VLANs
+2. Rapid Spanning Tree Protocol (RSTP) = IEEE 802.1w = few seconds, Only one STP for all VLANs
+3. Multiple Spanning Tree Protocol (MSTP) = IEEE 802.1s = few seconds, One STP for a group of VLANS
+
+Cisco Proprietary
+
+1. Per VLAN Spanning Tree Plus (PVST+) = 50 Seconds, One STP per VLAN
+2. Rapid Per VLAN Spanning Tree (RPVST) = few seconds, One STP per VLAN
+
+>>> SW1 <<<
+
+en
+conf t
+host SW1
+!
+interface FastEthernet0/1
+switchport mode trunk
+switchport trunk encapsulation dot1q
+!
+interface FastEthernet0/2
+switchport mode trunk
+switchport trunk encapsulation dot1q
+!
+show spanning tree
+
+>>> SW2 <<<
+
+en
+conf t
+host SW2
+!
+interface FastEthernet0/1
+switchport mode trunk
+switchport trunk encapsulation dot1q
+!
+interface FastEthernet0/2
+switchport mode trunk
+switchport trunk encapsulation dot1q
+!
+show spanning tree
+
+
+>>> SW3 <<<
+
+en
+conf t
+host SW3
+!
+interface FastEthernet0/1
+switchport mode trunk
+switchport trunk encapsulation dot1q
+!
+interface FastEthernet0/2
+switchport mode trunk
+switchport trunk encapsulation dot1q
+!
+show spanning tree
+
+
+STP Portfast
+
+If Portfast is configured on an interface, it will directly move to the forwarding state.
+
+#interface <interface name>
+#spanning-tree portfast
+
+BPDU Guard
+
+- If a portfast interface is configure with BPDU guard, the BPDU guard will monitor incoming BPDU messages.
+- If a BPDU is received on the interface, it will shutdown the port and move it to err-disable state.
+- If the port is in err-disable state, you have to manually shutdown the port and bring it up using no shutdown command.
+
+#interface <interface-name>
+#spanning-tree bpduguard enable
+
+BPDU Filter
+
+- If a portfast interface is configured with BPDU filter, it will block incoming as well as outgoing BPDUs.
+- If a BPDU is received on the interface, the port will not go to down state, but it will remove the portfast feature on the interface.
+
+#interface <interface-name>
+#spanning-tree bpdufilter enable
+
+

@@ -1,0 +1,38 @@
+>>> PORT SECURITY <<<
+
+1. Shutdown the used port.
+
+#int r <range of interface>
+#sh
+
+2. Enable Port security To allow only 1 MAC address.
+
+#interface <interface name>
+#switchport mode access
+#switchport port-security
+#switchport port-security violation <Shutdown/restrict/protect>
+
+3. Bind port with host using MAC address.
+
+#interface <interface name>
+#switchport mode access
+#switchport port-security
+#switchport port-security mac-address <MAC>
+#switchport port-security violation <Shutdown/restrict/protect>
+
+4. Bind port with host dynamically using Sticky.
+
+#interface <interface name>
+#switchport mode access
+#switchport port-security
+#switchport port-security mac-address sticky
+#switchport port-security violation <Shutdown/restrict/protect>
+
+en
+conf t
+host S1
+#interface g0/0
+#switchport mode access
+#switchport port-security
+#switchport port-security mac-address sticky
+#switchport port-security violation protect

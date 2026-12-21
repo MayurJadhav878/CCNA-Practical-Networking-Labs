@@ -1,0 +1,65 @@
+EtherChannel Lab:-
+
+PAgp:
+
+Switch 1
+
+en
+conf t
+!
+host S1
+!
+int r g0/0-1
+channel-group 1 mode desirable
+ex
+!
+
+Switch 2
+
+en
+conf t
+!
+host S2
+!
+int r g0/0-1
+channel-group 1 mode auto
+ex
+!
+int r g0/2-3
+channel-group 2 mode passive
+ex
+!
+int g1/0
+channel-group 3 mode on
+ex
+!
+int g1/1
+channel-group 3 mode on
+ex
+!
+
+
+Switch 3
+
+en
+conf t
+!
+host S3
+!
+int r g0/0-1
+channel-group 2 mode Passive
+ex
+!
+
+
+Switch 4
+
+en
+conf t
+!
+host S4
+!
+int r g0/0-1
+channel-group 3 mode on
+ex
+!
